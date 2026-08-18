@@ -1,4 +1,4 @@
-const API_KEY = "e53430cf31374dc695b7c2ac443c7b5e";
+const API_KEY = "8388a7a299e1bc5dd14ab5f7d792bd5b";
 const url = "https://newsapi.org/v2/everything?q=";
 
 window.addEventListener("load", () => {
