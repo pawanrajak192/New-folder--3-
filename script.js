@@ -1,5 +1,6 @@
-const API_KEY = "8388a7a299e1bc5dd14ab5f7d792bd5b";
-const url = "https://newsapi.org/v2/everything?q=";
+// 1. API Key aur URL Change karein
+const API_KEY = "8388a7a299e1bc5dd14ab5f7d792bd5b"; // Apni GNews.io wali API Key yahan dalein
+const url = "https://gnews.io/api/v4/search?q=";
 
 window.addEventListener("load", () => {
     fetchNews("India");
@@ -11,15 +12,16 @@ function reload() {
 
 async function fetchNews(query) {
     try {
+        // GNews API Endpoint URL
         const res = await fetch(
-            `${url}${encodeURIComponent(query)}&language=en&sortBy=publishedAt&apiKey=${API_KEY}`
+            `${url}${encodeURIComponent(query)}&lang=en&apikey=${API_KEY}`
         );
 
         const data = await res.json();
 
-        if (!res.ok || data.status !== "ok") {
-            console.error("NewsAPI Error:", data);
-            alert(data.message || "Unable to fetch news.");
+        if (!res.ok) {
+            console.error("API Error:", data);
+            alert(data.errors?.[0] || "Unable to fetch news.");
             return;
         }
 
@@ -43,7 +45,8 @@ function bindData(articles) {
     }
 
     articles.forEach((article) => {
-        if (!article.urlToImage) return;
+        // GNews API mein 'image' hota hai ('urlToImage' nahi)
+        if (!article.image) return;
 
         const cardClone = newsCardTemplate.content.cloneNode(true);
 
@@ -59,7 +62,8 @@ function fillDataInCard(cardClone, article) {
     const newsSource = cardClone.querySelector("#news-source");
     const newsDesc = cardClone.querySelector("#news-desc");
 
-    newsImg.src = article.urlToImage;
+    // GNews Image Key
+    newsImg.src = article.image;
 
     newsImg.onerror = () => {
         newsImg.style.display = "none";
